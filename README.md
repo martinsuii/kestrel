@@ -4,6 +4,16 @@ A voice-first computer-use companion for your desktop. Tell Kestrel what to do â
 
 Built as a **Tauri v2 app with a Rust backend and system WebKitGTK webview**. No Electron, no Chromium bundle, no Python runtime.
 
+## Install Kestrel
+
+Tell your agent this to install Kestrel:
+
+```
+Install this tool on my computer (https://github.com/martinsuii/kestrel/blob/main/INSTALL.md)
+```
+
+The step-by-step agent instructions are in [INSTALL.md](INSTALL.md). Prebuilt releases are on the [latest release page](https://github.com/martinsuii/kestrel/releases/latest).
+
 ## What it does
 
 - **Sees the screen** â€” captures the primary display (KDE Wayland via KWin/spectacle, X11 via xcap, macOS/Windows via xcap, with command fallbacks), OCR-scans every frame locally with Tesseract, and hides its own HUD from the capture.
