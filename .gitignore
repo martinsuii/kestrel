@@ -1,0 +1,30 @@
+# Build output
+/src-tauri/target/
+/target/
+/dist/
+
+# Local runnable binary (build with: cd src-tauri && cargo build --release)
+/kestrel
+/kestrel-debug
+
+# Reference / scratch screenshots and local helper scripts
+/*.png
+/.ref/
+/scripts/
+
+# Local environment and secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Logs and temporary files
+*.log
+*.tmp
+*.swp
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.idea/
+.vscode/

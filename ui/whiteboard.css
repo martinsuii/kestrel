@@ -1,0 +1,260 @@
+:root {
+  --wb-bg: #f7f5ef;
+  --wb-surface: #ffffff;
+  --wb-ink: #161616;
+  --wb-ink-2: #4b4842;
+  --wb-muted: #807b71;
+  --wb-line: #d9d5ca;
+  --wb-accent: #161616;
+  --wb-accent-ink: #ffffff;
+  --sans: "Manrope", "Adwaita Sans", system-ui, sans-serif;
+  --serif: "Instrument Serif", "Manrope", Georgia, serif;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body {
+  margin: 0; padding: 0;
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: var(--wb-bg);
+  color: var(--wb-ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+#wb { display: flex; flex-direction: column; width: 100%; height: 100%; }
+
+/* --------------------------------- top bar -------------------------------- */
+.wb-bar {
+  flex: none;
+  height: 46px;
+  display: flex; align-items: center; gap: 12px;
+  padding: 0 8px 0 12px;
+  background: color-mix(in srgb, var(--wb-surface) 88%, var(--wb-bg));
+  border-bottom: 1px solid var(--wb-line);
+}
+.wb-brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.wb-mark {
+  width: 26px; height: 26px; border-radius: 8px; flex: none;
+  display: grid; place-items: center;
+  background: var(--wb-accent); color: var(--wb-accent-ink);
+}
+.wb-mark svg { width: 15px; height: 15px; }
+.wb-name {
+  font-size: 11px; line-height: 14px; font-weight: 700; letter-spacing: .02em;
+  text-transform: uppercase; color: var(--wb-ink-2);
+  flex: none;
+}
+.wb-sep { color: var(--wb-line); font-size: 16px; line-height: 1; flex: none; }
+.wb-title {
+  font-family: var(--serif); font-size: 19px; line-height: 22px; font-weight: 400;
+  color: var(--wb-ink);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  min-width: 0;
+}
+.wb-hint {
+  margin-left: auto;
+  font-size: 10.5px; line-height: 14px; font-weight: 600; letter-spacing: .02em;
+  color: var(--wb-muted);
+  padding: 4px 9px; border-radius: 999px;
+  border: 1px solid var(--wb-line);
+  background: var(--wb-bg);
+  white-space: nowrap;
+}
+.wb-close {
+  flex: none; width: 30px; height: 30px; border-radius: 9px;
+  display: grid; place-items: center;
+  color: var(--wb-ink-2); background: transparent; border: 0; padding: 0; cursor: pointer;
+  transition: background .16s ease, color .16s ease;
+}
+.wb-close svg { width: 15px; height: 15px; }
+.wb-close:hover { background: color-mix(in srgb, var(--wb-ink) 8%, transparent); color: var(--wb-ink); }
+button:focus-visible { outline: 2px solid color-mix(in srgb, var(--wb-ink) 40%, transparent); outline-offset: 2px; }
+
+/* --------------------------------- board ---------------------------------- */
+.wb-board {
+  position: relative;
+  flex: 1; min-height: 0;
+  overflow: hidden;
+  background-color: var(--wb-bg);
+  background-image: radial-gradient(color-mix(in srgb, var(--wb-ink) 13%, transparent) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  background-position: 10px 12px;
+}
+.wb-svg {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+}
+.wb-nodes {
+  position: absolute; inset: 0;
+  pointer-events: none;
+}
+.wb-el {
+  position: absolute;
+  animation: wbIn .5s var(--ease) both;
+}
+@keyframes wbIn {
+  from { opacity: 0; transform: translate(-50%, -46%) scale(.965); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+@keyframes wbInLeft {
+  from { opacity: 0; transform: translate(0, -46%) scale(.965); }
+  to { opacity: 1; transform: translate(0, -50%) scale(1); }
+}
+@keyframes wbInSvg { from { opacity: 0; } to { opacity: 1; } }
+@keyframes wbWrite {
+  0% { opacity: 0; clip-path: inset(-20% 100% -20% -20%); }
+  18% { opacity: 1; }
+  100% { opacity: 1; clip-path: inset(-20% -20% -20% -20%); }
+}
+@keyframes wbFadeSvg { from { opacity: 0; } to { opacity: 1; } }
+.wb-el.wb-write { animation-name: wbWrite; animation-duration: .92s; }
+.wb-text.align-left.wb-write,
+.wb-latex.align-left.wb-write { animation-name: wbWrite; }
+.wb-fade-svg { animation: wbFadeSvg .55s ease both; }
+
+.wb-text {
+  transform: translate(-50%, -50%);
+  color: var(--wb-ink);
+  font-family: var(--sans);
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+  white-space: pre-wrap;
+  letter-spacing: -.005em;
+}
+.wb-text.align-left { transform: translate(0, -50%); text-align: left; animation-name: wbInLeft; }
+.wb-text.tone-muted { color: var(--wb-muted); font-weight: 500; }
+.wb-text.tone-strong { color: var(--wb-ink); font-weight: 750; }
+
+.wb-latex {
+  transform: translate(-50%, -50%);
+  color: var(--wb-ink);
+  line-height: 1.1;
+  text-align: center;
+  white-space: nowrap;
+}
+.wb-latex.align-left { transform: translate(0, -50%); text-align: left; animation-name: wbInLeft; }
+.wb-latex .katex { font-size: inherit; color: inherit; }
+.wb-latex .katex-display { margin: 0; }
+.wb-latex .katex-display > .katex { white-space: nowrap; }
+.wb-latex-fallback {
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 18px; color: var(--wb-ink);
+  border: 1px dashed var(--wb-line); border-radius: 8px; padding: 6px 10px;
+}
+
+.wb-box-label {
+  transform: translate(-50%, -50%);
+  display: flex; align-items: center; justify-content: center;
+  text-align: center;
+  color: var(--wb-ink);
+  font-weight: 550;
+  line-height: 1.3;
+  white-space: pre-wrap;
+  padding: 4px;
+  letter-spacing: -.005em;
+}
+
+.wb-note {
+  transform: translate(-50%, -50%) rotate(-.7deg);
+  background: var(--wb-surface);
+  border: 1.4px solid var(--wb-ink);
+  border-radius: 4px 14px 4px 4px;
+  box-shadow: 4px 5px 0 -1px color-mix(in srgb, var(--wb-ink) 14%, transparent), 0 12px 26px -16px rgba(0,0,0,.35);
+  padding: 14px 16px;
+  color: var(--wb-ink);
+  font-size: 15px; line-height: 1.4; font-weight: 500;
+  text-align: center;
+  white-space: pre-wrap;
+  display: flex; align-items: center; justify-content: center;
+}
+.wb-note::before {
+  content: ""; position: absolute; right: 0; top: 0;
+  border-width: 0 16px 16px 0;
+  border-style: solid;
+  border-color: transparent var(--wb-line) transparent transparent;
+}
+
+.wb-node {
+  transform: translate(-50%, -50%);
+  display: inline-flex; align-items: center; justify-content: center;
+  text-align: center;
+  padding: 9px 15px;
+  border-radius: 14px;
+  background: var(--wb-surface);
+  border: 1.6px solid var(--wb-ink);
+  color: var(--wb-ink);
+  font-size: 14.5px; line-height: 1.25; font-weight: 600;
+  letter-spacing: -.005em;
+  max-width: 230px;
+  box-shadow: 0 8px 18px -14px rgba(0,0,0,.45);
+  white-space: normal;
+  animation: wbIn .5s var(--ease) both;
+}
+.wb-node.center {
+  background: var(--wb-accent);
+  border-color: var(--wb-accent);
+  color: var(--wb-accent-ink);
+  font-size: 17px; font-weight: 700;
+  padding: 12px 20px;
+  border-radius: 16px;
+  box-shadow: 0 12px 24px -16px rgba(0,0,0,.6);
+}
+.wb-node.child {
+  background: color-mix(in srgb, var(--wb-surface) 65%, transparent);
+  border: 1.2px solid var(--wb-line);
+  color: var(--wb-ink-2);
+  font-size: 12.5px; font-weight: 550;
+  padding: 6px 11px;
+  border-radius: 999px;
+  box-shadow: none;
+}
+.wb-edge-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--wb-surface);
+  border: 1px solid var(--wb-line);
+  color: var(--wb-ink-2);
+  font-size: 11.5px; line-height: 14px; font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 6px 14px -10px rgba(0,0,0,.4);
+}/* injected from JS as inline styles for positioning */
+
+.wb-empty {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  color: var(--wb-muted);
+  font-size: 13.5px; line-height: 20px; font-weight: 500;
+  text-align: center;
+  padding: 24px;
+}
+.wb-empty-dot {
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 1.5px dashed var(--wb-line);
+  position: relative;
+}
+.wb-empty-dot::after {
+  content: ""; position: absolute; inset: 11px; border-radius: 50%; background: var(--wb-line);
+}
+
+/* SVG presentation classes (so theme colours update live) */
+.wb-stroke { fill: none; stroke: var(--wb-ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.wb-stroke-thin { fill: none; stroke: var(--wb-ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.wb-stroke-muted { fill: none; stroke: color-mix(in srgb, var(--wb-ink) 45%, transparent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.wb-stroke-dashed { stroke-dasharray: 7 7; }
+.wb-fill-surface { fill: var(--wb-surface); }
+.wb-fill-soft { fill: color-mix(in srgb, var(--wb-ink) 5%, var(--wb-surface)); }
+.wb-fill-none { fill: none; }
+.wb-connector { fill: none; stroke: color-mix(in srgb, var(--wb-ink) 38%, transparent); stroke-width: 1.8; stroke-linecap: round; }
+.wb-marker-ink { fill: var(--wb-ink); }
+.wb-marker-muted { fill: color-mix(in srgb, var(--wb-ink) 45%, transparent); }
+.wb-el-svg { animation: wbInSvg .5s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01s !important; transition-duration: .01s !important; }
+}

@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kestrel</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="console.css">
+</head>
+<body>
+<div id="app" data-view="loading" data-status="idle" data-expanded="false">
+  <div class="shell" id="shell">
+    <header class="dock-bar" id="dockBar" role="button" tabindex="0" aria-label="Dock">
+      <div class="dock-status-main">
+        <span class="status-dot" id="statusDot"></span>
+        <span class="dock-status-text" id="statusText" data-copy="status.starting">Starting</span>
+      </div>
+      <div class="dock-snippet" id="dockSnippet" data-copy="dock.sub_idle">Click to ask Kestrel anything</div>
+      <span class="dock-step" id="dockStep" hidden>0 / 40</span>
+      <div class="topbar-actions">
+        <button class="dock-stop" id="btnStopDock" hidden title="Stop">
+          <svg viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="7" width="10" height="10" rx="2.4"/></svg>
+          <span data-copy="session.stop">Stop</span>
+        </button>
+        <button class="icon-btn" id="btnMute" title="Toggle voice" aria-label="Toggle voice">
+          <svg id="icoSound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.2L12 18.5v-13L7.2 9.5H4z"/><path d="M15.5 9a4.2 4.2 0 010 6"/><path d="M18 6.5a7.5 7.5 0 010 11"/></svg>
+        </button>
+        <button class="icon-btn" id="btnSettings" title="Settings" aria-label="Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h14"/><circle cx="9" cy="7" r="2.2" fill="currentColor"/><circle cx="15" cy="12" r="2.2" fill="currentColor"/><circle cx="8" cy="17" r="2.2" fill="currentColor"/></svg>
+        </button>
+        <button class="icon-btn toggle-btn" id="btnToggle" title="Expand dock" data-copy-title="dock.expand" aria-label="Expand dock">
+          <svg id="icoToggle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="dock-panel" id="dockPanel">
+      <!-- WELCOME -->
+      <section class="view" id="viewWelcome">
+        <div class="welcome-copy">
+          <div class="eyebrow" data-copy="welcome.eyebrow">Computer use, calmly done</div>
+          <h1><span data-copy="welcome.headline_before">Tell Kestrel </span><span class="h1-accent" data-copy="welcome.headline_accent">once.</span></h1>
+          <p class="lede">It sees your screen, moves the cursor, draws what it’s doing and talks it through. When a step needs a human — a payment, a password, a message — it stops and hands you the keyboard.</p>
+        </div>
+
+        <div class="suggestions" id="suggestions"></div>
+
+        <div class="welcome-actions">
+          <button class="btn primary" id="btnDemo">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.6v12.8c0 .8.9 1.3 1.6.9l10.2-6.4c.6-.4.6-1.3 0-1.7L9.6 4.7c-.7-.4-1.6.1-1.6.9z"/></svg>
+            <span data-copy="welcome.demo_button">Watch the demo</span>
+          </button>
+          <button class="btn" id="btnConnect">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="15.5" r="3.5"/><path d="M11 13l8-8M16 8l2.5 2.5M13.5 10.5l2 2"/></svg>
+            <span data-copy="welcome.connect_button">Connect a model</span>
+          </button>
+          <span class="provider-meta" id="providerMeta"><i class="meta-dot"></i><span id="providerMetaText" data-copy="welcome.provider_none">No model connected yet</span></span>
+        </div>
+
+        <div class="trust-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l7 2.8v5.2c0 4.4-2.8 7.5-7 8.9-4.2-1.4-7-4.5-7-8.9V6.3l7-2.8z"/><path d="M9 12l2.2 2.2L15 10.4"/></svg>
+          <span data-copy="welcome.trust">Screen frames stay in memory, never on disk. Your keys go straight to your provider.</span>
+        </div>
+      </section>
+
+      <!-- SESSION -->
+      <section class="view" id="viewSession">
+        <div class="goal-row">
+          <div class="goal-main">
+            <span class="eyebrow" data-copy="session.task">Task</span>
+            <span class="goal-text" id="goalText"></span>
+          </div>
+          <div class="goal-actions">
+            <button class="icon-btn small" id="btnPause" title="Pause" aria-label="Pause">
+              <svg id="icoPause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6v12M15 6v12"/></svg>
+            </button>
+            <button class="stop-btn" id="btnStop" title="Stop">
+              <svg viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>
+              <span data-copy="session.stop">Stop</span>
+            </button>
+          </div>
+        </div>
+        <div class="demo-note" id="demoNote" hidden>
+          <span class="demo-dot"></span><span data-copy="session.demo_note">Scripted demo — Kestrel is not touching your real mouse, keyboard, or screen.</span>
+        </div>
+
+        <div class="live-grid">
+          <div class="viewfinder" id="viewfinder">
+            <img id="frameImg" alt="Latest screen frame">
+            <div class="vf-empty" id="vfEmpty" data-copy="session.waiting_first_frame">Waiting for the first frame…</div>
+            <div class="vf-chrome">
+              <span class="vf-tag"><i></i><span id="vfTagText">LIVE</span></span>
+              <span class="vf-step" id="vfStep">01</span>
+            </div>
+            <div class="vf-scan"></div>
+            <div class="vf-corner tl"></div><div class="vf-corner tr"></div><div class="vf-corner bl"></div><div class="vf-corner br"></div>
+          </div>
+          <div class="now">
+            <div class="now-head">
+              <span class="eyebrow" id="nowLabel">Looking</span>
+              <span class="step-pill" id="stepCounter">0 / 40</span>
+            </div>
+            <div class="thought" id="thought">One moment — looking at your screen.</div>
+            <div class="win-title">
+              <span class="win-dot"></span>
+              <span id="windowTitle">—</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="steps-wrap" id="stepsWrap">
+          <div class="steps-head">
+            <span class="eyebrow" data-copy="session.steps">Steps</span>
+            <button class="link" id="btnStepsToggle" data-copy="session.hide">Hide</button>
+          </div>
+          <div class="steps" id="steps"></div>
+        </div>
+
+        <div class="gate-slot" id="gateSlot"></div>
+      </section>
+
+      <!-- SETTINGS / FIRST-RUN SETUP -->
+      <section class="view" id="viewSettings">
+        <div id="setupIntro">
+          <div class="setup-eyebrow" data-copy="setup.eyebrow">First-time setup</div>
+          <h1 class="setup-title"><span data-copy="setup.title_before">Connect a model.</span> <span class="setup-title-accent" data-copy="setup.title_accent">Then just talk.</span></h1>
+          <p class="setup-lede" data-copy="setup.lede">Pick a provider and paste a key, or choose a local model. Everything stays on this device — you can change this anytime.</p>
+        </div>
+        <div class="settings-head">
+          <button class="icon-btn small" id="btnBack" title="Back" aria-label="Back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+          </button>
+          <h2 data-copy="settings.title">Settings</h2>
+          <div class="tabs" id="settingsTabs">
+            <button class="tab-btn on" data-tab="model" data-copy="settings.tabs.model">Model</button>
+            <button class="tab-btn" data-tab="voice" data-copy="settings.tabs.voice">Voice</button>
+            <button class="tab-btn" data-tab="behavior" data-copy="settings.tabs.behavior">Behavior</button>
+            <button class="tab-btn" data-tab="safety" data-copy="settings.tabs.safety">Safety</button>
+          </div>
+        </div>
+        <div class="tab-body" id="tabBody"></div>
+        <div id="setupFooter">
+          <span class="setup-foot-note" data-copy="setup.footer_note">You can change all of this later in settings.</span>
+          <div class="setup-foot-actions">
+            <button class="btn quiet" id="btnSetupSkip" data-copy="setup.skip">Skip for now</button>
+            <button class="btn primary" id="btnSetupDone" data-copy="setup.done">Open the dock</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- BROWSER SETUP -->
+      <section class="view" id="viewBrowserSetup">
+        <div class="bs-wrap">
+          <div class="bs-hero">
+            <div class="bs-orb" id="bsOrb">
+              <span class="bs-ring r1"></span><span class="bs-ring r2"></span><span class="bs-ring r3"></span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.8 9.4h16.4M3.8 14.6h16.4"/><path d="M12 3.5c2.4 2.3 3.7 5.2 3.7 8.5s-1.3 6.2-3.7 8.5c-2.4-2.3-3.7-5.2-3.7-8.5S9.6 5.8 12 3.5z"/></svg>
+            </div>
+            <div class="bs-hero-copy">
+              <div class="setup-eyebrow">One-time browser setup</div>
+              <h1 class="setup-title">Let’s give Kestrel <span class="setup-title-accent">its own browser.</span></h1>
+              <p class="setup-lede">Playwright Chromium is a separate download (about 150–300 MB). It lets Kestrel browse through page structure instead of screenshots, grids or your mouse. Installed once, then it’s always ready.</p>
+            </div>
+          </div>
+          <div class="bs-steps">
+            <div class="bs-step" id="bsStepNode"><span class="bs-ico"></span><div><b>Node & npm</b><small id="bsNodeSub">Checking your system…</small></div></div>
+            <div class="bs-step" id="bsStepRuntime"><span class="bs-ico"></span><div><b>Playwright runtime</b><small id="bsRuntimeSub">Not downloaded yet</small></div></div>
+            <div class="bs-step" id="bsStepChromium"><span class="bs-ico"></span><div><b>Playwright Chromium</b><small id="bsChromiumSub">Not downloaded yet</small></div></div>
+          </div>
+          <div class="bs-progress" id="bsProgress"><span id="bsProgressBar"></span></div>
+          <div class="bs-log" id="bsLog" aria-live="polite"></div>
+          <div class="bs-error" id="bsError" hidden></div>
+          <div class="bs-actions">
+            <button class="btn quiet" id="bsCancel">Cancel</button>
+            <button class="btn primary" id="bsInstall"><span class="bs-btn-dot"></span>Download &amp; install browser</button>
+            <button class="btn primary" id="bsContinue" hidden>Continue</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMPACTING -->
+      <section class="view" id="viewCompacting">
+        <div class="cp-card" id="compactCard" data-done="false">
+          <div class="cp-art-wrap" aria-hidden="true">
+            <svg class="cp-art" viewBox="0 0 300 144" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <g class="cp-grid">
+                <path d="M6 16h288M6 38h288M6 60h288M6 82h288M6 104h288M6 126h288"/>
+                <path d="M52 8v130M104 8v130M156 8v130M208 8v130M260 8v130"/>
+              </g>
+              <g class="cp-in-row r1"><rect x="10" y="18" width="82" height="10" rx="5"/><circle cx="18" cy="23" r="2.6"/></g>
+              <g class="cp-in-row r2"><rect x="18" y="35" width="70" height="10" rx="5"/><circle cx="26" cy="40" r="2.6"/></g>
+              <g class="cp-in-row r3"><rect x="8" y="52" width="88" height="10" rx="5"/><circle cx="16" cy="57" r="2.6"/></g>
+              <g class="cp-in-row r4"><rect x="22" y="69" width="68" height="10" rx="5"/><circle cx="30" cy="74" r="2.6"/></g>
+              <g class="cp-in-row r5"><rect x="12" y="86" width="80" height="10" rx="5"/><circle cx="20" cy="91" r="2.6"/></g>
+              <g class="cp-in-row r6"><rect x="20" y="103" width="74" height="10" rx="5"/><circle cx="28" cy="108" r="2.6"/></g>
+              <g class="cp-in-row r7"><rect x="10" y="120" width="84" height="10" rx="5"/><circle cx="18" cy="125" r="2.6"/></g>
+              <g class="cp-press">
+                <rect class="cp-jaw cp-jaw-top" x="108" y="24" width="62" height="11" rx="5.5"/>
+                <rect class="cp-jaw cp-jaw-bottom" x="108" y="110" width="62" height="11" rx="5.5"/>
+                <rect class="cp-chamber" x="117" y="44" width="44" height="56" rx="11"/>
+                <path class="cp-piston" d="M124 40v-8M139 40v-12M154 40v-8M124 104v8M139 104v12M154 104v8"/>
+                <circle class="cp-core" cx="139" cy="72" r="5"/>
+                <path class="cp-core-ring" d="M139 56a16 16 0 1 1-11.3 4.7"/>
+              </g>
+              <g class="cp-stream">
+                <circle class="cp-dot d1" cx="98" cy="52" r="2.2"/>
+                <circle class="cp-dot d2" cx="98" cy="72" r="2.2"/>
+                <circle class="cp-dot d3" cx="98" cy="92" r="2.2"/>
+                <circle class="cp-dot d4" cx="180" cy="60" r="2.2"/>
+                <circle class="cp-dot d5" cx="180" cy="80" r="2.2"/>
+                <circle class="cp-dot d6" cx="180" cy="100" r="2.2"/>
+              </g>
+              <g class="cp-out">
+                <rect class="cp-out-badge" x="204" y="26" width="48" height="14" rx="7"/>
+                <rect class="cp-out-bar o1" x="204" y="54" width="82" height="10" rx="5"/>
+                <rect class="cp-out-bar o2" x="204" y="72" width="66" height="10" rx="5"/>
+                <rect class="cp-out-bar o3" x="204" y="90" width="76" height="10" rx="5"/>
+                <rect class="cp-out-bar o4" x="204" y="108" width="50" height="10" rx="5"/>
+              </g>
+            </svg>
+          </div>
+          <div class="cp-content">
+            <div class="cp-top">
+              <span class="cp-spinner" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 019 9"/></svg>
+              </span>
+              <div class="cp-heading">
+                <div class="cp-kicker" id="cpKicker">Compacting session</div>
+                <div class="cp-title" id="cpTitle">Summarizing everything so far…</div>
+              </div>
+              <div class="cp-pct" id="cpPct">0%</div>
+            </div>
+            <div class="cp-stage" id="cpStage">Reading messages and tool calls…</div>
+            <div class="cp-progress" id="cpProgress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <i id="cpBar"></i><span class="cp-ticks" aria-hidden="true"></span>
+            </div>
+            <div class="cp-detail" id="cpDetail">Preparing session context…</div>
+            <div class="cp-meta">
+              <span id="cpMetaLeft">System prompt untouched</span>
+              <span id="cpMetaRight">— items → 1 summary</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMPOSER -->
+      <section class="composer" id="composer">
+        <div class="voice-row" id="voiceRow" hidden>
+          <div class="wave" id="wave" aria-hidden="true"></div>
+          <div class="voice-copy">
+            <span class="voice-title" id="voiceTitle">Listening…</span>
+            <span class="voice-sub" id="voiceSub">Tap the mic again when you’re done</span>
+          </div>
+          <span class="voice-time" id="voiceTime">0:00</span>
+          <button class="link" id="voiceCancel">Cancel</button>
+        </div>
+        <div class="input-shell" id="inputShell">
+          <textarea id="prompt" rows="1" placeholder="Tell Kestrel what to do" data-copy-placeholder="composer.placeholder" spellcheck="false"></textarea>
+          <div class="input-actions">
+            <button class="mic-btn" id="btnMic" title="Tap to talk" data-copy-title="composer.mic_title" aria-label="Record voice" data-copy-aria="composer.mic_label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="4" width="6" height="10.5" rx="3"/><path d="M6 11.5a6 6 0 0012 0"/><path d="M12 17.5V21"/></svg>
+            </button>
+            <button class="send-btn" id="btnSend" title="Run task" data-copy-title="composer.send_title_run" aria-label="Run task">
+              <svg id="icoSend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="composer-error" id="composerError" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v5"/><circle cx="12" cy="16" r="1" fill="currentColor" stroke="none"/></svg>
+          <span id="composerErrorText"></span>
+          <button class="link" id="composerErrorClose">Dismiss</button>
+        </div>
+        <div class="composer-foot">
+          <span id="hintText" data-copy="composer.hint_default">Type a task or tap the mic. Moving your mouse pauses Kestrel.</span>
+          <span class="priv">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
+            <span data-copy="composer.privacy">Frames stay on this device</span>
+          </span>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+<datalist id="modelOptions"></datalist>
+<script>window.KESTREL_CONSOLE = true;</script>
+<script src="theme.js"></script>
+<script src="tauri-bridge.js"></script>
+<script src="console.js"></script>
+</body>
+</html>

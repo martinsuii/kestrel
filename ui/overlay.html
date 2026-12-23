@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kestrel overlay</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="overlay.css">
+</head>
+<body>
+<div id="root">
+  <div id="edge"></div>
+  <canvas id="ink"></canvas>
+
+  <div id="caption" aria-live="polite">
+    <span class="cap-mark"></span>
+    <span id="caption-text"></span>
+  </div>
+
+  <div id="banner" role="status">
+    <div class="banner-icon" id="banner-icon"></div>
+    <div class="banner-copy">
+      <div class="banner-title" id="banner-title"></div>
+      <div class="banner-sub" id="banner-sub"></div>
+    </div>
+    <div class="banner-pulse" id="banner-pulse"></div>
+  </div>
+</div>
+<script src="theme.js"></script>
+<script src="tauri-bridge.js"></script>
+<script src="overlay.js"></script>
+</body>
+</html>
